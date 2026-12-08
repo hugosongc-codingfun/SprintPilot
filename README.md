@@ -155,10 +155,6 @@ This is a non-chat integration, using direct HTTP requests to the Messages API r
 
 Important design tradeoffs include validating ownership on every resource, rejecting cyclic dependencies, separating rule-based schedule calculations from generated recommendations, and keeping model output subject to explicit user approval. Current limitations include single-owner projects, a simplified eight-hour-per-calendar-day capacity model and no automatic date rescheduling. Future work could include team collaboration, GitHub OAuth, more realistic calendars and granular roles.
 
-## Course submission
-
-Development attribution and supporting course records are prepared separately for the instructor with the Canvas submission.
-
 ## Personal Reflection
 
 My reflection focuses on what I learned through defining the project, making technical decisions, deploying the application, testing its features, and investigating problems along the way.

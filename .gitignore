@@ -9,5 +9,3 @@ server/dist/
 .vercel/
 .local-logs/
 private/
-private-course-records/
-AI_USAGE_PRIVATE.md
