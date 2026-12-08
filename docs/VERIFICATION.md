@@ -1,17 +1,29 @@
 # Verification
 
-| Check | Result |
-|---|---|
-| Scheduling unit tests | 13 passed, 0 failed; see unit-test-output.txt |
-| TypeScript syntax transpilation | 11 source files checked; not a full typecheck |
-| PostgreSQL connectivity | SQL connection test passed on Neon PostgreSQL 17 |
-| Railway project and service | Provisioned |
-| Production domain | Assigned; HTTP availability not verified |
-| Production configuration | Five variables staged; application not verified |
-| Dependency installation and lockfile | Outstanding |
-| Full build and typecheck | Outstanding |
-| Prisma migration and API integration | Outstanding |
-| Browser and live model tests | Outstanding |
-| Screenshots and recording | Outstanding |
+## Automated checks
 
-The earlier local environment could not reach the npm registry, so dependency installation and a complete build could not be verified there. The GitHub Actions workflow is intended to run these checks on a clean environment with PostgreSQL. A passing unit test suite does not establish that the production application works.
+[Initial CI run](https://github.com/hugosongc-codingfun/SprintPilot/actions/runs/48016849368) and [Claude release CI run](https://github.com/hugosongc-codingfun/SprintPilot/actions/runs/48021716800) completed successfully. The latter passed dependency installation, the full client/server build and typecheck, scheduling unit tests, mocked Claude provider tests, Prisma migration and API integration tests on a dedicated PostgreSQL database.
+
+## Production checks — December 8, 2026
+
+Release: `0425072`. Railway deployment `aa3db137-908f-432e-a1f9-4726d560513a` succeeded.
+
+| Check | Evidence |
+|---|---|
+| Production HTTP and health | Successful HTTP responses; application available |
+| PostgreSQL migration | Startup reported no pending migrations |
+| Register / login / logout | HTTP 201 / 200 / 204 |
+| Project creation / deletion | HTTP 201 / 204 |
+| Task updates / retrieval | HTTP 200 |
+| Claude plan generation | HTTP 200 |
+| Transactional plan acceptance | HTTP 201 |
+| Risk analysis creation / retrieval | HTTP 201 / 200 |
+| Browser dashboard and board | Captured screenshots show 26 tasks, including a task in progress |
+| Claude risk suggestions | Screenshot displays source `rules + Claude` and two risk findings |
+| PDF and image planning | Mocked request tests passed; live attachment results not independently documented |
+| Manual task creation/deletion and cycle rejection | Forms and automated checks available; complete production UI verification pending |
+| Drag gesture and persistence after refresh | Board status visible; exact gesture and refresh sequence not independently documented |
+| Dependency lockfile | Pending |
+| Screenshots and video | Eight screenshots captured; repository image upload and video link pending |
+
+Production status codes and browser screenshots are complementary evidence. A successful request does not independently establish every interaction or input variant.

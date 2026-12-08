@@ -2,7 +2,7 @@
 
 SprintPilot is a project planning workspace that turns project specifications into editable task plans and tracks progress on a Kanban board. It is designed for students and small teams managing deadlines, dependencies, and competing priorities.
 
-**Release status:** The application has been deployed and basic production endpoints verified. The Claude migration requires a new build and live provider test.
+**Release status:** Live on Railway. Production registration, authentication, project creation and deletion, task updates, Claude plan generation, plan acceptance and risk analysis have been verified.
 - [Production domain](https://sprintpilot-production.up.railway.app) (production application)
 - [Build and test workflow](https://github.com/hugosongc-codingfun/SprintPilot/actions)
 - [API reference](docs/API.md) · [Deployment](docs/DEPLOYMENT.md) · [Verification](docs/VERIFICATION.md)
@@ -93,19 +93,20 @@ Generate a local secret with: node -e "console.log(require('node:crypto').random
 
 ### Screenshots and demo
 
-The [demo guide](docs/DEMO.md) describes a typical user workflow and the screenshots to capture. Verified screenshots and a recorded demonstration will be added once the deployed application has been tested.
+The Campus Event Platform example demonstrates a workspace with 26 saved tasks and a three-column board. Its risk analysis identifies a blocked prerequisite and an estimated workload of 152 hours against approximately 117 available hours, with suggestions from Claude. See the [demo guide](docs/DEMO.md) and [screenshot index](docs/screenshots/README.md). The captured screenshots are being prepared for inclusion; the recording link is pending.
 
 ## Testing
 
     npm test
     npm run build
+    npm run test:claude
     npm run test:api
 
-The scheduling unit suite recorded 13 passing tests and zero failures on December 7, 2026 (Pacific time). See [test output](docs/unit-test-output.txt). [CI run #1](https://github.com/hugosongc-codingfun/SprintPilot/actions/runs/48016849368) passed dependency installation, TypeScript build, unit tests, migration and API integration for the initial release. The Claude migration requires a new CI run and live provider validation. Run the integration test on a dedicated test database, not on production.
+The scheduling unit suite recorded 13 passing tests and zero failures on December 7, 2026 (Pacific time). See [test output](docs/unit-test-output.txt). [CI run #1](https://github.com/hugosongc-codingfun/SprintPilot/actions/runs/48016849368) passed dependency installation, TypeScript build, unit tests, migration and API integration for the initial release. [Claude release CI](https://github.com/hugosongc-codingfun/SprintPilot/actions/runs/48021716800) passed installation, full build, scheduling tests, mocked Claude request tests, Prisma migration and API integration. Production requests independently confirmed successful plan generation, transactional acceptance and risk analysis. The mocked provider tests cover text, PDF and image request construction; independent live attachment tests remain to be documented. Run the integration test on a dedicated test database, not on production.
 
 ## Deployment
 
-The production design uses one Railway service serving the built React frontend and Express API, with a Neon PostgreSQL 17 database. The initial production deployment succeeded, its database migration completed and health, registration and project CRUD endpoints responded successfully. The Claude provider migration requires separate release verification. See [deployment instructions](docs/DEPLOYMENT.md).
+The production design uses one Railway service serving the built React frontend and Express API, with a Neon PostgreSQL 17 database. The initial production deployment succeeded, its database migration completed and health, registration and project CRUD endpoints responded successfully. The Claude release (commit 0425072) was deployed successfully on December 8, 2026; the database reported no pending migrations, and live plan generation, acceptance and risk analysis succeeded. See [deployment instructions](docs/DEPLOYMENT.md).
 
 ## Technical design and future directions
 
@@ -115,4 +116,4 @@ Important design tradeoffs include validating ownership on every resource, rejec
 
 ## Course and development attribution
 
-This project was developed with substantial AI assistance. Detailed development attribution, prompt records and supporting course materials are maintained separately for instructor review. The personal learning reflection and final runtime evidence remain to be completed.
+This project was developed with substantial AI assistance. Detailed development attribution, prompt records and supporting course materials are maintained separately for instructor review. The personal learning reflection and demo recording remain to be completed.

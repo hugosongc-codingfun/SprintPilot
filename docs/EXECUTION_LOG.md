@@ -4,10 +4,16 @@
 |---|---|---|
 | Dec 7, 2026 | Scheduling test suite | 13 passed |
 | Dec 7, 2026 | TypeScript syntax transpilation | 11 files checked |
-| Dec 7, 2026 | Local npm registry access | DNS failure; full build not verified |
-| Dec 7, 2026 | GitHub repository and access | Repository provisioned |
-| Dec 7, 2026 | Neon database provisioning | PostgreSQL 17; SQL connection verified |
-| Dec 7, 2026 | Railway setup | Production service and domain provisioned |
-| Dec 7, 2026 | Runtime configuration | Database connection, signing secret, model settings and API key staged |
+| Dec 7, 2026 | Local npm registry access | DNS failure; build subsequently verified in CI |
+| Dec 7–8, 2026 | Repository, database and Railway provisioning | GitHub repository, Neon PostgreSQL 17 and Railway production service configured |
+| Dec 8, 2026 | Initial CI | Installation, full build, unit tests, migration and API integration passed |
+| Dec 8, 2026 | Initial production deployment | Application running; migration applied |
+| Dec 8, 2026 | Initial model provider | Planning requests failed with API quota/credit errors |
+| Dec 8, 2026 | Claude migration | Structured planning and risk suggestions migrated to Claude Messages API |
+| Dec 8, 2026 | Claude release CI | Build, unit tests, provider mock tests, migration and API integration passed |
+| Dec 8, 2026 | Claude production release | Deployment succeeded; no pending database migrations |
+| Dec 8, 2026 | Live project workflow | Plan generation HTTP 200, acceptance HTTP 201, task updates HTTP 200 |
+| Dec 8, 2026 | Live risk analysis | HTTP 201 creation; screenshot shows rules + Claude and two risks |
+| Dec 8, 2026 | Browser screenshots | Eight screens captured from deployed application |
 
-Remaining release gates: dependency installation, full typecheck, database migration, API integration, production health, browser workflow, screenshots and demo recording. Record actual results after each check.
+See [Verification](VERIFICATION.md) for remaining checks. The screenshot assets and demo recording must be published separately.
