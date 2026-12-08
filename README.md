@@ -2,8 +2,8 @@
 
 SprintPilot is a project planning workspace that turns project specifications into editable task plans and tracks progress on a Kanban board. It is designed for students and small teams managing deadlines, dependencies, and competing priorities.
 
-**Release status:** Source available; production deployment and end-to-end verification are still outstanding.
-- [Production domain](https://sprintpilot-production.up.railway.app) (provisioned; application availability not yet verified)
+**Release status:** The application has been deployed and basic production endpoints verified. The Claude migration requires a new build and live provider test.
+- [Production domain](https://sprintpilot-production.up.railway.app) (production application)
 - [Build and test workflow](https://github.com/hugosongc-codingfun/SprintPilot/actions)
 - [API reference](docs/API.md) · [Deployment](docs/DEPLOYMENT.md) · [Verification](docs/VERIFICATION.md)
 
@@ -26,7 +26,7 @@ A project brief describes what needs to be built, but not necessarily how to bre
 | Backend | Node.js, Express, TypeScript, Zod, Multer |
 | Data | PostgreSQL 17 (Neon), Prisma ORM |
 | Authentication | Passport Local, Passport JWT, bcryptjs, HTTP-only cookies |
-| AI features | OpenAI Responses API, structured JSON outputs |
+| AI features | Anthropic Claude Messages API, structured JSON outputs |
 | Hosting | Railway, Docker |
 | Tests | Node test runner, GitHub Actions |
 
@@ -41,7 +41,7 @@ Requires Node.js 22.13 or newer, npm and a development PostgreSQL database.
     npm install
     cp .env.example .env
 
-Edit the local .env file before continuing. Set DATABASE_URL to a development database and JWT_SECRET to a random value of at least 32 characters. OPENAI_API_KEY is required for live plan generation; manual task management and deterministic risk analysis work without it.
+Edit the local .env file before continuing. Set DATABASE_URL to a development database and JWT_SECRET to a random value of at least 32 characters. ANTHROPIC_API_KEY is required for live plan generation; manual task management and deterministic risk analysis work without it.
 
     npm run db:generate
     npm run db:deploy
@@ -58,8 +58,8 @@ Keep NODE_ENV=development for local HTTP cookies. Use NODE_ENV=production and HT
 |---|---|
 | DATABASE_URL | PostgreSQL connection string |
 | JWT_SECRET | Random signing secret; never commit |
-| OPENAI_API_KEY | Server-only key |
-| OPENAI_MODEL | Defaults to gpt-4.1-mini |
+| ANTHROPIC_API_KEY | Server-only key |
+| ANTHROPIC_MODEL | Defaults to claude-opus-5-5 |
 | PORT | Backend port, default 4000 |
 | NODE_ENV | development locally; production on the hosted service |
 
@@ -101,15 +101,15 @@ The [demo guide](docs/DEMO.md) describes a typical user workflow and the screens
     npm run build
     npm run test:api
 
-The scheduling unit suite recorded 13 passing tests and zero failures on December 7, 2026 (Pacific time). See [test output](docs/unit-test-output.txt). Full dependency installation, TypeScript build, API integration, browser testing and live OpenAI requests must be verified separately. Run the integration test on a dedicated test database, not on production.
+The scheduling unit suite recorded 13 passing tests and zero failures on December 7, 2026 (Pacific time). See [test output](docs/unit-test-output.txt). [CI run #1](https://github.com/hugosongc-codingfun/SprintPilot/actions/runs/48016849368) passed dependency installation, TypeScript build, unit tests, migration and API integration for the initial release. The Claude migration requires a new CI run and live provider validation. Run the integration test on a dedicated test database, not on production.
 
 ## Deployment
 
-The production design uses one Railway service serving the built React frontend and Express API, with a Neon PostgreSQL 17 database. The database connection was tested successfully; the Railway service and domain have been created. Environment variables are staged, and application deployment and Prisma migration remain unverified. See [deployment instructions](docs/DEPLOYMENT.md).
+The production design uses one Railway service serving the built React frontend and Express API, with a Neon PostgreSQL 17 database. The initial production deployment succeeded, its database migration completed and health, registration and project CRUD endpoints responded successfully. The Claude provider migration requires separate release verification. See [deployment instructions](docs/DEPLOYMENT.md).
 
 ## Technical design and future directions
 
-Prisma ORM provides relational data access, migrations and transactional plan acceptance. Passport provides local credential verification and JWT authentication. The OpenAI SDK implements a structured planning workflow, rather than a chat interface, with separately validated output. These three technologies are proposed for course extra credit; eligibility is determined by the instructor.
+Prisma ORM provides relational data access, migrations and transactional plan acceptance. Passport provides local credential verification and JWT authentication. The Claude Messages API implements a structured planning workflow, rather than a chat interface, with separately validated output. These three technologies are proposed for course extra credit; eligibility is determined by the instructor.
 
 Important design tradeoffs include validating ownership on every resource, rejecting cyclic dependencies, separating rule-based schedule calculations from generated recommendations, and keeping model output subject to explicit user approval. Current limitations include single-owner projects, a simplified eight-hour-per-calendar-day capacity model and no automatic date rescheduling. Future work could include team collaboration, GitHub OAuth, more realistic calendars and granular roles.
 

@@ -23,6 +23,7 @@ jobs:
       - run: if [ -f package-lock.json ]; then npm ci; else npm install; fi
       - run: npm run build
       - run: npm test
+      - run: npm run test:claude
       - run: npm run db:deploy
       - name: API integration test
         run: |

@@ -3,17 +3,16 @@
 Production uses a single Railway service serving the React build and Express API. PostgreSQL is hosted on Neon.
 
 - [GitHub source](https://github.com/hugosongc-codingfun/SprintPilot)
-- [Railway project](https://railway.com/project/4824ecbd-cf67-4044-90c2-4e0cd9339eb7)
 - [Assigned production domain](https://sprintpilot-production.up.railway.app)
 - Health endpoint: https://sprintpilot-production.up.railway.app/api/health
 
-The domain is provisioned, not yet verified as a live application.
+The initial production deployment succeeded and its health endpoint returned HTTP 200. Recheck after each release.
 
 ## Configuration
 
 Connect the service to the main branch. The root Dockerfile installs dependencies, builds both applications and runs Prisma migration before starting Express. Railway supplies the runtime port; the application defaults to 4000 locally.
 
-Configure DATABASE_URL, JWT_SECRET, OPENAI_API_KEY, OPENAI_MODEL and NODE_ENV in Railway Variables. The five variables have been staged in the production service. Apply them with the deployment. Never publish their values. Rotate any exposed API key before opening the app to users.
+Configure DATABASE_URL, JWT_SECRET, ANTHROPIC_API_KEY, ANTHROPIC_MODEL and NODE_ENV in Railway Variables. Set the variables in the production service and apply changes before deployment. ANTHROPIC_MODEL defaults to claude-opus-5-5. Never publish their values. Rotate any exposed API key before opening the app to users.
 
 ## Verify a release
 

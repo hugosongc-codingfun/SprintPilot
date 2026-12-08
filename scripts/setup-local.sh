@@ -8,9 +8,9 @@ if [ ! -f .env ]; then
   echo 'Enter the DIRECT connection string for your DEVELOPMENT PostgreSQL database.'
   read -r -s -p 'DATABASE_URL (hidden): ' db; echo
   if [[ "$db" != postgresql://* && "$db" != postgres://* ]]; then echo 'Invalid PostgreSQL URL; no .env created.'; exit 1; fi
-  read -r -s -p 'OPENAI_API_KEY (hidden; Enter to skip AI for now): ' ai; echo
+  read -r -s -p 'ANTHROPIC_API_KEY (hidden; Enter to skip AI for now): ' ai; echo
   jwt="$(node -e 'console.log(require("node:crypto").randomBytes(48).toString("hex"))')"
-  (umask 077; printf 'DATABASE_URL="%s"\nJWT_SECRET=%s\nOPENAI_API_KEY="%s"\nOPENAI_MODEL=gpt-4.1-mini\nPORT=4000\nNODE_ENV=development\n' "$db" "$jwt" "$ai" > .env)
+  (umask 077; printf 'DATABASE_URL="%s"\nJWT_SECRET=%s\nANTHROPIC_API_KEY="%s"\nANTHROPIC_MODEL=claude-opus-5-5\nPORT=4000\nNODE_ENV=development\n' "$db" "$jwt" "$ai" > .env)
   unset db ai jwt
 else
   echo 'Existing .env kept unchanged. Verify it points to your DEVELOPMENT database.'

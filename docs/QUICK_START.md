@@ -5,7 +5,7 @@ Install Node.js 22.13+ and npm, then use a dedicated development PostgreSQL data
     npm install
     cp .env.example .env
 
-Set DATABASE_URL and JWT_SECRET in .env. Add OPENAI_API_KEY if you want to test generated plans.
+Set DATABASE_URL and JWT_SECRET in .env. Add ANTHROPIC_API_KEY if you want to test generated plans.
 
     npm run db:generate
     npm run db:deploy
