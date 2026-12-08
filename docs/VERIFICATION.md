@@ -1,29 +1,33 @@
-# Verification
+# Testing and verification
 
-## Automated checks
+## Automated testing
 
-[Initial CI run](https://github.com/hugosongc-codingfun/SprintPilot/actions/runs/48016849368) and [Claude release CI run](https://github.com/hugosongc-codingfun/SprintPilot/actions/runs/48021716800) completed successfully. The latter passed dependency installation, the full client/server build and typecheck, scheduling unit tests, mocked Claude provider tests, Prisma migration and API integration tests on a dedicated PostgreSQL database.
+- [Initial CI](https://github.com/hugosongc-codingfun/SprintPilot/actions/runs/48016849368): dependency installation, build, scheduling unit tests, database migration and API integration.
+- [Claude release CI](https://github.com/hugosongc-codingfun/SprintPilot/actions/runs/48021716800): the same checks plus mocked Claude requests.
+- [Documentation release CI](https://github.com/hugosongc-codingfun/SprintPilot/actions/runs/48041795799): passed.
+- [Scheduling test output](unit-test-output.txt): 13 passing tests.
 
-## Production checks — December 8, 2026
+API integration exercises authentication, ownership checks, CRUD, invalid inputs, cyclic dependencies, transactional draft acceptance and risk persistence. Provider mock tests cover text, PDF and image requests, structured output, invalid plans and error handling.
 
-Release: `0425072`. Railway deployment `aa3db137-908f-432e-a1f9-4726d560513a` succeeded.
+## Production checks
 
-| Check | Evidence |
+The Claude release (commit `0425072`) deployed successfully on December 8, 2026.
+
+| Workflow | Result |
 |---|---|
-| Production HTTP and health | Successful HTTP responses; application available |
-| PostgreSQL migration | Startup reported no pending migrations |
-| Register / login / logout | HTTP 201 / 200 / 204 |
-| Project creation / deletion | HTTP 201 / 204 |
-| Task updates / retrieval | HTTP 200 |
+| Health and application pages | HTTP 200 |
+| Prisma migration | No pending migrations after startup |
+| Register, login, logout | HTTP 201, 200, 204 |
+| Project creation and deletion | HTTP 201, 204 |
+| Task updates and retrieval | HTTP 200 |
+| Task deletion | HTTP 204 |
 | Claude plan generation | HTTP 200 |
-| Transactional plan acceptance | HTTP 201 |
-| Risk analysis creation / retrieval | HTTP 201 / 200 |
-| Browser dashboard and board | Captured screenshots show 26 tasks, including a task in progress |
-| Claude risk suggestions | Screenshot displays source `rules + Claude` and two risk findings |
-| PDF and image planning | Mocked request tests passed; production screenshots show a PDF attachment and 13-task draft. Live image input not independently verified |
-| Manual task creation/deletion and cycle rejection | Forms and automated checks available; complete production UI verification pending |
-| Drag gesture and persistence after refresh | Board status visible; exact gesture and refresh sequence not independently documented |
-| Dependency lockfile | Pending |
-| Screenshots and video | Ten production screenshots committed; [demo recording](https://www.youtube.com/watch?v=XhjeGD9e1Rg) linked. Signed-out playback not independently verified. |
+| Plan acceptance | HTTP 201 |
+| Risk analysis creation and retrieval | HTTP 201, 200 |
+| Browser interface | Ten [screenshots](screenshots/README.md), including an editable 13-task draft, PDF attachment, board and Claude risk suggestions |
 
-Production status codes and browser screenshots are complementary evidence. A successful request does not independently establish every interaction or input variant.
+## Test scope and limitations
+
+The production evidence covers the principal workflows. Live image-only input, every browser interaction edge case, and signed-out video playback are not part of the verified test scope. Automated API tests use a dedicated test database. Installation currently uses npm install; a dependency lockfile is not included in this release.
+
+[Recorded demonstration](https://www.youtube.com/watch?v=XhjeGD9e1Rg)

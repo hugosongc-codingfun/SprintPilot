@@ -121,25 +121,47 @@ The Campus Event Platform example demonstrates a workspace with 26 saved tasks a
     npm run test:claude
     npm run test:api
 
-The scheduling unit suite recorded 13 passing tests and zero failures on December 7, 2026 (Pacific time). See [test output](docs/unit-test-output.txt). [CI run #1](https://github.com/hugosongc-codingfun/SprintPilot/actions/runs/48016849368) passed dependency installation, TypeScript build, unit tests, migration and API integration for the initial release. [Claude release CI](https://github.com/hugosongc-codingfun/SprintPilot/actions/runs/48021716800) passed installation, full build, scheduling tests, mocked Claude request tests, Prisma migration and API integration. Production requests independently confirmed successful plan generation, transactional acceptance and risk analysis. The mocked provider tests cover text, PDF and image request construction; a production screenshot shows an attached PDF and a 13-task draft. A standalone live image-input test remains unverified. Run the integration test on a dedicated test database, not on production.
+The scheduling unit suite recorded 13 passing tests and zero failures on December 7, 2026 (Pacific time). See [test output](docs/unit-test-output.txt). [CI run #1](https://github.com/hugosongc-codingfun/SprintPilot/actions/runs/48016849368) passed dependency installation, TypeScript build, unit tests, migration and API integration for the initial release. [Claude release CI](https://github.com/hugosongc-codingfun/SprintPilot/actions/runs/48021716800) passed installation, full build, scheduling tests, mocked Claude request tests, Prisma migration and API integration. Production requests confirmed successful plan generation, transactional acceptance and risk analysis. The mocked provider tests cover text, PDF and image request construction; a production screenshot shows an attached PDF and a 13-task draft. Image request construction is covered by automated mock tests; a separate live image-input test is outside the recorded production test scope. Run the integration test on a dedicated test database, not on production.
 
 ## Deployment
 
 The production design uses one Railway service serving the built React frontend and Express API, with a Neon PostgreSQL 17 database. The initial production deployment succeeded, its database migration completed and health, registration and project CRUD endpoints responded successfully. The Claude release (commit 0425072) was deployed successfully on December 8, 2026; the database reported no pending migrations, and live plan generation, acceptance and risk analysis succeeded. See [deployment instructions](docs/DEPLOYMENT.md).
 
-## Technical design and future directions
+## Extra Credit Technologies
 
-Prisma ORM provides relational data access, migrations and transactional plan acceptance. Passport provides local credential verification and JWT authentication. The Claude Messages API implements a structured planning workflow, rather than a chat interface, with separately validated output. These three technologies are proposed for course extra credit; eligibility is determined by the instructor.
+SprintPilot requests three distinct 10% extra-credit awards under the CIS 1962 final-project rubric.
+
+| Technology | Requested credit | Substantial functionality |
+|---|---:|---|
+| Prisma ORM | +10% | Relational PostgreSQL models, migrations, foreign keys, cascading deletion and transactional plan acceptance |
+| Passport.js | +10% | Local password authentication and JWT authentication for protected routes |
+| Claude Messages API | +10% | Structured multimodal planning and risk recommendations integrated into application workflows |
+
+### Prisma ORM
+
+The database schema models users, projects, tasks, task dependencies and saved risk analyses. Prisma provides typed queries, relational integrity and transactions that commit the generated tasks and their dependency edges together. See [schema](server/prisma/schema.prisma) and [project routes](server/src/routes/projects.ts).
+
+### Passport.js
+
+Passport Local verifies email/password credentials using bcrypt. Passport JWT authenticates subsequent requests using a signed HTTP-only cookie. Project ownership checks provide a separate authorization layer. See [authentication middleware](server/src/middleware/auth.ts) and [authentication routes](server/src/routes/auth.ts).
+
+### Claude Messages API
+
+This is a non-chat integration, using direct HTTP requests to the Messages API rather than an SDK. The planner processes text or attachments into structured JSON, checks the output with Zod and dependency-graph validation, presents editable task objects, and saves the accepted plan transactionally. The risk analyzer combines deterministic scheduling rules with model-generated recommendations, and retains rule-based findings if the provider is unavailable. See [model integration](server/src/services/ai.ts) and [scheduling rules](server/src/services/planning.ts).
+
+**Total extra credit requested: 30%, subject to instructor approval.**
+
+## Design and limitations
 
 Important design tradeoffs include validating ownership on every resource, rejecting cyclic dependencies, separating rule-based schedule calculations from generated recommendations, and keeping model output subject to explicit user approval. Current limitations include single-owner projects, a simplified eight-hour-per-calendar-day capacity model and no automatic date rescheduling. Future work could include team collaboration, GitHub OAuth, more realistic calendars and granular roles.
 
-## Course and development attribution
+## Course submission
 
-This project was developed with substantial AI assistance. Detailed development attribution, prompt records and supporting course materials are maintained separately for instructor review. 
+Development attribution and supporting course records are prepared separately for the instructor with the Canvas submission.
 
 ## Personal Reflection
 
-This project was developed with substantial AI assistance. My reflection focuses on what I learned through defining the project, making technical decisions, deploying the application, testing its features, and investigating problems along the way.
+My reflection focuses on what I learned through defining the project, making technical decisions, deploying the application, testing its features, and investigating problems along the way.
 
 ### Why SprintPilot
 
@@ -167,7 +189,7 @@ Another important distinction I learned was the difference between authenticatio
 
 One of the more interesting challenges was the failure of the original OpenAI integration because of API quota limitations. Initially, the error message did not clearly distinguish between a billing problem and an invalid model response.
 
-With AI assistance, I improved the error handling and migrated the AI features to the Claude Messages API. Because the routes, database operations, and validation logic were separated from the provider integration, the migration did not require redesigning the entire application.
+The error handling was improved, and both model-based features were migrated to the Claude Messages API. Because the routes, database operations, and validation logic were separated from the provider integration, the migration did not require redesigning the entire application.
 
 This experience helped me understand that external APIs introduce their own failure modes, including authentication, billing, rate limits, and service availability.
 

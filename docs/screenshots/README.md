@@ -1,6 +1,6 @@
 # Application screenshots
 
-Ten captures from the deployed application on December 8, 2026. Personal sign-in credentials are redacted. The PDF planner capture shows an attachment and generated draft; a separate live image-input test has not been documented.
+Ten captures from the deployed application on December 8, 2026. Personal sign-in credentials are redacted. The PDF planner capture shows an attachment and generated draft; image request construction is covered by automated mock tests.
 
 ## 1. Sign-in page (credentials redacted)
 

@@ -4,7 +4,7 @@
 
 ## Sample workspace
 
-The Campus Event Platform example demonstrates project planning for a web application with authentication, event discovery, RSVP, PostgreSQL, a responsive frontend, testing and deployment. Use a separate sample project if recording a fresh workflow.
+The Campus Event Platform example demonstrates project planning for a web application with authentication, event discovery, RSVP, PostgreSQL, a responsive frontend, testing and deployment. 
 
 ## Typical user flow
 
@@ -22,4 +22,4 @@ The existing example has 26 saved tasks. The risk-analysis screen shows two find
 
 The final demo recording is linked above and in the main README.
 
-See the [screenshot index](screenshots/README.md) for captured screens and remaining evidence.
+See the [screenshot index](screenshots/README.md) for the application screenshots.

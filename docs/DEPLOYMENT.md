@@ -6,7 +6,7 @@ Production uses a single Railway service serving the React build and Express API
 - [Assigned production domain](https://sprintpilot-production.up.railway.app)
 - Health endpoint: https://sprintpilot-production.up.railway.app/api/health
 
-The initial production deployment succeeded and its health endpoint returned HTTP 200. Recheck after each release.
+The production application is deployed on Railway. The Claude application release is commit 0425072; later documentation-only updates do not require redeployment.
 
 ## Configuration
 
@@ -22,7 +22,7 @@ Configure DATABASE_URL, JWT_SECRET, ANTHROPIC_API_KEY, ANTHROPIC_MODEL and NODE_
 4. Verify task updates persist after reloading.
 5. Test plan generation, draft acceptance and risk analysis.
 6. Confirm another account cannot access the first account's project.
-7. Capture screenshots and record the demo only after the checks succeed.
+7. Review the test results and update the release documentation.
 
 ## Troubleshooting
 

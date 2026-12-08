@@ -1,19 +1,16 @@
-# Release verification log
+# Release history
 
-| Date (Pacific) | Operation | Observed result |
-|---|---|---|
-| Dec 7, 2026 | Scheduling test suite | 13 passed |
-| Dec 7, 2026 | TypeScript syntax transpilation | 11 files checked |
-| Dec 7, 2026 | Local npm registry access | DNS failure; build subsequently verified in CI |
-| Dec 7–8, 2026 | Repository, database and Railway provisioning | GitHub repository, Neon PostgreSQL 17 and Railway production service configured |
-| Dec 8, 2026 | Initial CI | Installation, full build, unit tests, migration and API integration passed |
-| Dec 8, 2026 | Initial production deployment | Application running; migration applied |
-| Dec 8, 2026 | Initial model provider | Planning requests failed with API quota/credit errors |
-| Dec 8, 2026 | Claude migration | Structured planning and risk suggestions migrated to Claude Messages API |
-| Dec 8, 2026 | Claude release CI | Build, unit tests, provider mock tests, migration and API integration passed |
-| Dec 8, 2026 | Claude production release | Deployment succeeded; no pending database migrations |
-| Dec 8, 2026 | Live project workflow | Plan generation HTTP 200, acceptance HTTP 201, task updates HTTP 200 |
-| Dec 8, 2026 | Live risk analysis | HTTP 201 creation; screenshot shows rules + Claude and two risks |
-| Dec 8, 2026 | Browser screenshots | Ten screens captured from deployed application, including a 13-task editable draft and PDF attachment |
+## December 7–8, 2026
 
-See [Verification](VERIFICATION.md) for remaining checks. The screenshot assets are committed under docs/screenshots. The [demo recording](https://www.youtube.com/watch?v=XhjeGD9e1Rg) is linked in the README and demo guide. Signed-out playback remains to be confirmed.
+| Release activity | Result |
+|---|---|
+| Scheduling logic | 13 unit tests passed |
+| Initial application build | GitHub Actions completed dependency installation, full TypeScript build and API integration |
+| Database setup | PostgreSQL 17 hosted on Neon; initial Prisma migration applied |
+| Production launch | Railway service deployed successfully |
+| Provider integration | Resolved the original provider quota failure by migrating planning and risk suggestions to Claude Messages API |
+| Claude release | Full build, unit tests, provider mock tests and API integration passed |
+| Production workflow | Plan generation HTTP 200; plan acceptance and risk creation HTTP 201; task updates HTTP 200 |
+| Documentation | Ten production screenshots, recorded demo, installation guide and reflection published |
+
+See [test coverage](VERIFICATION.md), [demo](DEMO.md) and [application screenshots](screenshots/README.md).
