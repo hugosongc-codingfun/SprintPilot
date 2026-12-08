@@ -20,10 +20,10 @@ Release: `0425072`. Railway deployment `aa3db137-908f-432e-a1f9-4726d560513a` su
 | Risk analysis creation / retrieval | HTTP 201 / 200 |
 | Browser dashboard and board | Captured screenshots show 26 tasks, including a task in progress |
 | Claude risk suggestions | Screenshot displays source `rules + Claude` and two risk findings |
-| PDF and image planning | Mocked request tests passed; live attachment results not independently documented |
+| PDF and image planning | Mocked request tests passed; production screenshots show a PDF attachment and 13-task draft. Live image input not independently verified |
 | Manual task creation/deletion and cycle rejection | Forms and automated checks available; complete production UI verification pending |
 | Drag gesture and persistence after refresh | Board status visible; exact gesture and refresh sequence not independently documented |
 | Dependency lockfile | Pending |
-| Screenshots and video | Eight screenshots captured; repository image upload and video link pending |
+| Screenshots and video | Ten production screenshots committed; demo recording link pending |
 
 Production status codes and browser screenshots are complementary evidence. A successful request does not independently establish every interaction or input variant.

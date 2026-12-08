@@ -9,9 +9,10 @@
 - [x] Production authentication, project creation/deletion and task updates
 - [x] Live Claude plan generation and acceptance
 - [x] Live Claude risk analysis and suggestions
-- [x] Eight production screenshots captured
-- [ ] Upload screenshot assets and add image references
-- [ ] Capture editable generated draft and live PDF/image results
+- [x] Ten production screenshots captured
+- [x] Upload screenshot assets and add image references
+- [x] Capture editable generated draft and PDF planning screen
+- [ ] Independently verify live image input (optional additional evidence)
 - [ ] Complete remaining browser interaction checks
 - [ ] Add dependency lockfile
 - [ ] Demo recording and accessible link

@@ -14,6 +14,6 @@
 | Dec 8, 2026 | Claude production release | Deployment succeeded; no pending database migrations |
 | Dec 8, 2026 | Live project workflow | Plan generation HTTP 200, acceptance HTTP 201, task updates HTTP 200 |
 | Dec 8, 2026 | Live risk analysis | HTTP 201 creation; screenshot shows rules + Claude and two risks |
-| Dec 8, 2026 | Browser screenshots | Eight screens captured from deployed application |
+| Dec 8, 2026 | Browser screenshots | Ten screens captured from deployed application, including a 13-task editable draft and PDF attachment |
 
-See [Verification](VERIFICATION.md) for remaining checks. The screenshot assets and demo recording must be published separately.
+See [Verification](VERIFICATION.md) for remaining checks. The screenshot assets are committed under docs/screenshots. The demo recording link remains pending.

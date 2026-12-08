@@ -1,18 +1,43 @@
 # Application screenshots
 
-Eight screenshots were captured from the production application on December 8, 2026. This index describes the files prepared for upload to this directory. Image assets are not included in this commit.
+Ten captures from the deployed application on December 8, 2026. Personal sign-in credentials are redacted. The PDF planner capture shows an attachment and generated draft; a separate live image-input test has not been documented.
 
-| Planned filename | Screen |
-|---|---|
-| 01-login.webp | Sign-in form (personal credentials redacted) |
-| 02-register.webp | Registration form (personal credentials redacted) |
-| 03-dashboard.webp | Workspace dashboard with 26 open tasks |
-| 04-create-project.webp | Project creation dialog |
-| 05-kanban.webp | Board with 25 To do tasks and one In progress |
-| 06-ai-planner.webp | Planner input form and attachment option |
-| 07-create-task.webp | Task creation dialog with dependency selector |
-| 08-risk-analysis.webp | Two risk findings, source rules + Claude |
+## 1. Sign-in page (credentials redacted)
 
-Additional useful captures: generated editable task draft, completed tasks across all board columns, and successful PDF and image planning results.
+![Sign-in page (credentials redacted)](01-login.webp)
 
-Link the uploaded assets from the main README after they are committed.
+## 2. Registration form (credentials redacted)
+
+![Registration form (credentials redacted)](02-register.webp)
+
+## 3. Project dashboard
+
+![Project dashboard](03-dashboard.webp)
+
+## 4. Project creation dialog
+
+![Project creation dialog](04-create-project.webp)
+
+## 5. Kanban task board
+
+![Kanban task board](05-kanban.webp)
+
+## 6. AI planner input
+
+![AI planner input](06-ai-planner.webp)
+
+## 7. Task creation and dependency selector
+
+![Task creation and dependency selector](07-create-task.webp)
+
+## 8. Risk findings and Claude suggestions
+
+![Risk findings and Claude suggestions](08-risk-analysis.webp)
+
+## 9. Editable 13-task generated draft
+
+![Editable 13-task generated draft](09-ai-generated-draft.webp)
+
+## 10. PDF attachment with generated draft
+
+![PDF attachment with generated draft](10-pdf-planning.webp)

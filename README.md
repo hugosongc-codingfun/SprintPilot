@@ -93,7 +93,25 @@ Generate a local secret with: node -e "console.log(require('node:crypto').random
 
 ### Screenshots and demo
 
-The Campus Event Platform example demonstrates a workspace with 26 saved tasks and a three-column board. Its risk analysis identifies a blocked prerequisite and an estimated workload of 152 hours against approximately 117 available hours, with suggestions from Claude. See the [demo guide](docs/DEMO.md) and [screenshot index](docs/screenshots/README.md). The captured screenshots are being prepared for inclusion; the recording link is pending.
+The Campus Event Platform example demonstrates a workspace with 26 saved tasks and a three-column board. Its risk analysis identifies a blocked prerequisite and an estimated workload of 152 hours against approximately 117 available hours, with suggestions from Claude. See the [demo guide](docs/DEMO.md) and [screenshot index](docs/screenshots/README.md). Ten production screenshots are included below and in the screenshot index. The demo recording link is pending.
+
+**Project dashboard**
+
+![Project dashboard](docs/screenshots/03-dashboard.webp)
+
+**Kanban task board**
+
+![Kanban task board](docs/screenshots/05-kanban.webp)
+
+**Editable 13-task generated draft**
+
+![Editable 13-task generated draft](docs/screenshots/09-ai-generated-draft.webp)
+
+**Risk findings and Claude suggestions**
+
+![Risk findings and Claude suggestions](docs/screenshots/08-risk-analysis.webp)
+
+[View all ten application screenshots](docs/screenshots/README.md)
 
 ## Testing
 
@@ -102,7 +120,7 @@ The Campus Event Platform example demonstrates a workspace with 26 saved tasks a
     npm run test:claude
     npm run test:api
 
-The scheduling unit suite recorded 13 passing tests and zero failures on December 7, 2026 (Pacific time). See [test output](docs/unit-test-output.txt). [CI run #1](https://github.com/hugosongc-codingfun/SprintPilot/actions/runs/48016849368) passed dependency installation, TypeScript build, unit tests, migration and API integration for the initial release. [Claude release CI](https://github.com/hugosongc-codingfun/SprintPilot/actions/runs/48021716800) passed installation, full build, scheduling tests, mocked Claude request tests, Prisma migration and API integration. Production requests independently confirmed successful plan generation, transactional acceptance and risk analysis. The mocked provider tests cover text, PDF and image request construction; independent live attachment tests remain to be documented. Run the integration test on a dedicated test database, not on production.
+The scheduling unit suite recorded 13 passing tests and zero failures on December 7, 2026 (Pacific time). See [test output](docs/unit-test-output.txt). [CI run #1](https://github.com/hugosongc-codingfun/SprintPilot/actions/runs/48016849368) passed dependency installation, TypeScript build, unit tests, migration and API integration for the initial release. [Claude release CI](https://github.com/hugosongc-codingfun/SprintPilot/actions/runs/48021716800) passed installation, full build, scheduling tests, mocked Claude request tests, Prisma migration and API integration. Production requests independently confirmed successful plan generation, transactional acceptance and risk analysis. The mocked provider tests cover text, PDF and image request construction; a production screenshot shows an attached PDF and a 13-task draft. A standalone live image-input test remains unverified. Run the integration test on a dedicated test database, not on production.
 
 ## Deployment
 
