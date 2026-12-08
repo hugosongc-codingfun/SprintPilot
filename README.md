@@ -204,3 +204,7 @@ There are still limitations. For example, the scheduling algorithm assumes eight
 If I continue developing SprintPilot, my first priority would be supporting shared projects and team collaboration. I would also like to add real-time board updates, more realistic scheduling, and automatic rescheduling when task dependencies change.
 
 Overall, this project helped me develop a more complete understanding of how a full-stack application works beyond individual features. It also showed me the importance of validating AI-generated results, handling failures, testing real deployments, and making architectural decisions that keep different parts of an application independent.
+
+## AI Usage
+
+AI tools were used throughout the project to help clarify project requirements, review the grading criteria, organize project materials, and support the development and review process.
