@@ -1,0 +1,32 @@
+name: Build and test
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: sprintpilot
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/sprintpilot?schema=public
+      JWT_SECRET: ci-only-long-test-secret-not-for-production-123456789
+      PORT: 4000
+      NODE_ENV: development
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: if [ -f package-lock.json ]; then npm ci; else npm install; fi
+      - run: npm run build
+      - run: npm test
+      - run: npm run db:deploy
+      - name: API integration test
+        run: |
+          npm start > /tmp/sprintpilot.log 2>&1 &
+          for i in {1..30}; do curl -fsS http://localhost:4000/api/health && break; sleep 1; done
+          curl -fsS http://localhost:4000/api/health || { cat /tmp/sprintpilot.log; exit 1; }
+          npm run test:api

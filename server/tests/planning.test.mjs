@@ -1,0 +1,17 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {validateGraph,criticalPathHours,calculateRisks} from '../src/services/planning.ts';
+const task=(id,overrides={})=>({id,title:id,status:'TODO',estimatedHours:2,dueDate:null,dependencyIds:[],...overrides});
+test('a valid DAG accepts independent and dependent tasks',()=>assert.doesNotThrow(()=>validateGraph([task('a'),task('b',{dependencyIds:['a']})])));
+test('rejects unknown and cross-project references',()=>assert.throws(()=>validateGraph([task('a',{dependencyIds:['foreign']})]),/outside/));
+test('rejects self dependencies',()=>assert.throws(()=>validateGraph([task('a',{dependencyIds:['a']})]),/cycle/));
+test('rejects indirect cycles',()=>assert.throws(()=>validateGraph([task('a',{dependencyIds:['c']}),task('b',{dependencyIds:['a']}),task('c',{dependencyIds:['b']})]),/cycle/));
+test('rejects duplicate IDs and duplicate edges',()=>{assert.throws(()=>validateGraph([task('a'),task('a')]),/Duplicate/);assert.throws(()=>validateGraph([task('a'),task('b',{dependencyIds:['a','a']})]),/Duplicate/);});
+test('critical path uses longest chain rather than summing parallel work',()=>assert.equal(criticalPathHours([task('a',{estimatedHours:3}),task('b',{estimatedHours:5,dependencyIds:['a']}),task('c',{estimatedHours:2,dependencyIds:['a']})]),8));
+test('completed tasks contribute no remaining effort',()=>assert.equal(criticalPathHours([task('a',{status:'DONE',estimatedHours:20}),task('b',{dependencyIds:['a']})]),2));
+test('empty project has zero critical path and no risks',()=>{assert.equal(criticalPathHours([]),0);assert.deepEqual(calculateRisks([],null),[]);});
+test('finds overdue, blocked, and schedule conflicts',()=>{const result=calculateRisks([task('a',{dueDate:'2026-12-09'}),task('b',{status:'IN_PROGRESS',dueDate:'2026-12-06',dependencyIds:['a']})],'2026-12-10',new Date('2026-12-07T12:00:00Z'));assert.ok(result.some(r=>r.id==='overdue-b'));assert.ok(result.some(r=>r.id==='blocked-b-a'));assert.ok(result.some(r=>r.id==='order-b-a'));});
+test('date-only due date is not overdue until end of UTC day',()=>assert.ok(!calculateRisks([task('a',{dueDate:'2026-12-07'})],null,new Date('2026-12-07T18:00:00Z')).some(r=>r.id==='overdue-a')));
+test('detects critical path and project deadline conflicts',()=>{const result=calculateRisks([task('a',{estimatedHours:24,dueDate:'2026-12-10'})],'2026-12-08',new Date('2026-12-07T12:00:00Z'));assert.ok(result.some(r=>r.id==='critical-path'));assert.ok(result.some(r=>r.id==='late-a'));});
+test('detects one-person workload exceeding time even when chain fits',()=>assert.ok(calculateRisks([task('a',{estimatedHours:6}),task('b',{estimatedHours:6})],'2026-12-07',new Date('2026-12-07T00:00:00Z')).some(r=>r.id==='workload')));
+test('done work does not produce overdue warnings',()=>assert.deepEqual(calculateRisks([task('a',{status:'DONE',dueDate:'2025-01-01'})],null,new Date('2026-12-07')),[]));

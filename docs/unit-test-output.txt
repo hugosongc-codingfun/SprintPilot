@@ -1,0 +1,94 @@
+
+> sprintpilot@1.0.0 test
+> node --experimental-strip-types --test server/tests/*.test.mjs
+
+TAP version 13
+# (node:2303) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a valid DAG accepts independent and dependent tasks
+ok 1 - a valid DAG accepts independent and dependent tasks
+  ---
+  duration_ms: 1.258818
+  type: 'test'
+  ...
+# Subtest: rejects unknown and cross-project references
+ok 2 - rejects unknown and cross-project references
+  ---
+  duration_ms: 0.554196
+  type: 'test'
+  ...
+# Subtest: rejects self dependencies
+ok 3 - rejects self dependencies
+  ---
+  duration_ms: 0.373533
+  type: 'test'
+  ...
+# Subtest: rejects indirect cycles
+ok 4 - rejects indirect cycles
+  ---
+  duration_ms: 0.245269
+  type: 'test'
+  ...
+# Subtest: rejects duplicate IDs and duplicate edges
+ok 5 - rejects duplicate IDs and duplicate edges
+  ---
+  duration_ms: 0.400554
+  type: 'test'
+  ...
+# Subtest: critical path uses longest chain rather than summing parallel work
+ok 6 - critical path uses longest chain rather than summing parallel work
+  ---
+  duration_ms: 0.312792
+  type: 'test'
+  ...
+# Subtest: completed tasks contribute no remaining effort
+ok 7 - completed tasks contribute no remaining effort
+  ---
+  duration_ms: 0.273472
+  type: 'test'
+  ...
+# Subtest: empty project has zero critical path and no risks
+ok 8 - empty project has zero critical path and no risks
+  ---
+  duration_ms: 0.834418
+  type: 'test'
+  ...
+# Subtest: finds overdue, blocked, and schedule conflicts
+ok 9 - finds overdue, blocked, and schedule conflicts
+  ---
+  duration_ms: 0.677702
+  type: 'test'
+  ...
+# Subtest: date-only due date is not overdue until end of UTC day
+ok 10 - date-only due date is not overdue until end of UTC day
+  ---
+  duration_ms: 0.473514
+  type: 'test'
+  ...
+# Subtest: detects critical path and project deadline conflicts
+ok 11 - detects critical path and project deadline conflicts
+  ---
+  duration_ms: 0.287193
+  type: 'test'
+  ...
+# Subtest: detects one-person workload exceeding time even when chain fits
+ok 12 - detects one-person workload exceeding time even when chain fits
+  ---
+  duration_ms: 0.362116
+  type: 'test'
+  ...
+# Subtest: done work does not produce overdue warnings
+ok 13 - done work does not produce overdue warnings
+  ---
+  duration_ms: 0.097598
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 194.88098

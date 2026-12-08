@@ -1,0 +1,12 @@
+CREATE TYPE "Status" AS ENUM ('TODO','IN_PROGRESS','DONE');
+CREATE TYPE "Priority" AS ENUM ('LOW','MEDIUM','HIGH');
+CREATE TABLE "User" ("id" TEXT NOT NULL PRIMARY KEY, "email" TEXT NOT NULL, "name" TEXT NOT NULL, "passwordHash" TEXT NOT NULL, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE UNIQUE INDEX "User_email_key" ON "User"("email");
+CREATE TABLE "Project" ("id" TEXT NOT NULL PRIMARY KEY, "name" TEXT NOT NULL, "description" TEXT NOT NULL DEFAULT '', "deadline" TIMESTAMP(3), "ownerId" TEXT NOT NULL, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, "updatedAt" TIMESTAMP(3) NOT NULL, CONSTRAINT "Project_ownerId_fkey" FOREIGN KEY ("ownerId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE);
+CREATE INDEX "Project_ownerId_idx" ON "Project"("ownerId");
+CREATE TABLE "Task" ("id" TEXT NOT NULL PRIMARY KEY, "projectId" TEXT NOT NULL, "title" TEXT NOT NULL, "description" TEXT NOT NULL DEFAULT '', "status" "Status" NOT NULL DEFAULT 'TODO', "priority" "Priority" NOT NULL DEFAULT 'MEDIUM', "estimatedHours" DOUBLE PRECISION NOT NULL DEFAULT 1, "dueDate" TIMESTAMP(3), "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, "updatedAt" TIMESTAMP(3) NOT NULL, CONSTRAINT "Task_projectId_fkey" FOREIGN KEY ("projectId") REFERENCES "Project"("id") ON DELETE CASCADE ON UPDATE CASCADE);
+CREATE INDEX "Task_projectId_idx" ON "Task"("projectId");
+CREATE TABLE "TaskDependency" ("taskId" TEXT NOT NULL, "dependsOnId" TEXT NOT NULL, PRIMARY KEY ("taskId","dependsOnId"), CONSTRAINT "TaskDependency_taskId_fkey" FOREIGN KEY ("taskId") REFERENCES "Task"("id") ON DELETE CASCADE ON UPDATE CASCADE, CONSTRAINT "TaskDependency_dependsOnId_fkey" FOREIGN KEY ("dependsOnId") REFERENCES "Task"("id") ON DELETE CASCADE ON UPDATE CASCADE);
+CREATE INDEX "TaskDependency_dependsOnId_idx" ON "TaskDependency"("dependsOnId");
+CREATE TABLE "Analysis" ("id" TEXT NOT NULL PRIMARY KEY, "projectId" TEXT NOT NULL, "risks" JSONB NOT NULL, "source" TEXT NOT NULL, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, CONSTRAINT "Analysis_projectId_fkey" FOREIGN KEY ("projectId") REFERENCES "Project"("id") ON DELETE CASCADE ON UPDATE CASCADE);
+CREATE INDEX "Analysis_projectId_createdAt_idx" ON "Analysis"("projectId","createdAt");

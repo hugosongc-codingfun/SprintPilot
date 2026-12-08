@@ -1,0 +1,25 @@
+import 'dotenv/config';
+import express from 'express';
+import helmet from 'helmet';
+import cookieParser from 'cookie-parser';
+import passport from 'passport';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { configurePassport } from './middleware/auth.js';
+import { errors, HttpError } from './middleware/http.js';
+import auth from './routes/auth.js';
+import projects from './routes/projects.js';
+import { db } from './db.js';
+const app=express();app.disable('x-powered-by');if(process.env.NODE_ENV==='production')app.set('trust proxy',1);
+app.use(helmet({contentSecurityPolicy:{directives:{styleSrc:["'self'","'unsafe-inline'"],imgSrc:["'self'",'data:'],connectSrc:["'self'"]}},crossOriginEmbedderPolicy:false,strictTransportSecurity:process.env.NODE_ENV==='production'?undefined:false}));
+app.use(express.json({limit:'256kb'}));app.use(cookieParser());configurePassport();app.use(passport.initialize());
+app.use('/api',(req,res,next)=>{res.setHeader('Cache-Control','no-store');if(!['GET','HEAD','OPTIONS'].includes(req.method)&&req.get('X-SprintPilot')!=='1')return next(new HttpError(403,'Invalid request origin.'));next();});
+app.get('/api/health',(_req,res)=>{res.json({status:'ok'});});
+app.use('/api/auth',auth);app.use('/api/projects',projects);
+app.use('/api',(_req,res)=>{res.status(404).json({error:'API route not found.'});});
+const frontend=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../client/dist');
+if(existsSync(frontend)){app.use(express.static(frontend));app.get('*',(_req,res)=>{res.sendFile(path.join(frontend,'index.html'));});}
+app.use(errors);
+const port=Number(process.env.PORT||4000);const server=app.listen(port,'0.0.0.0',()=>console.log(`SprintPilot listening on ${port}`));
+for(const signal of ['SIGINT','SIGTERM'] as const)process.once(signal,()=>{server.close(()=>{void db.$disconnect().finally(()=>process.exit(0));});});
