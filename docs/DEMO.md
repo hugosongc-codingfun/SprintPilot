@@ -1,5 +1,7 @@
 # Demo and screenshots
 
+[Watch the final project demonstration on YouTube](https://www.youtube.com/watch?v=XhjeGD9e1Rg).
+
 ## Sample workspace
 
 The Campus Event Platform example demonstrates project planning for a web application with authentication, event discovery, RSVP, PostgreSQL, a responsive frontend, testing and deployment. Use a separate sample project if recording a fresh workflow.
@@ -18,6 +20,6 @@ The existing example has 26 saved tasks. The risk-analysis screen shows two find
 
 ## Recording
 
-Record the typical workflow with the macOS screenshot toolbar (Shift–Command–5). Narration is optional. Use a sample account and avoid displaying credentials or private information. After uploading the recording, verify its viewing permissions and add the link to the README.
+The final demo recording is linked above and in the main README.
 
 See the [screenshot index](screenshots/README.md) for captured screens and remaining evidence.

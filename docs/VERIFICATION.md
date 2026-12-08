@@ -24,6 +24,6 @@ Release: `0425072`. Railway deployment `aa3db137-908f-432e-a1f9-4726d560513a` su
 | Manual task creation/deletion and cycle rejection | Forms and automated checks available; complete production UI verification pending |
 | Drag gesture and persistence after refresh | Board status visible; exact gesture and refresh sequence not independently documented |
 | Dependency lockfile | Pending |
-| Screenshots and video | Ten production screenshots committed; demo recording link pending |
+| Screenshots and video | Ten production screenshots committed; [demo recording](https://www.youtube.com/watch?v=XhjeGD9e1Rg) linked. Signed-out playback not independently verified. |
 
 Production status codes and browser screenshots are complementary evidence. A successful request does not independently establish every interaction or input variant.

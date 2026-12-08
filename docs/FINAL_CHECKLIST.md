@@ -15,7 +15,8 @@
 - [ ] Independently verify live image input (optional additional evidence)
 - [ ] Complete remaining browser interaction checks
 - [ ] Add dependency lockfile
-- [ ] Demo recording and accessible link
+- [x] Demo recording and link added
+- [ ] Confirm video playback while signed out
 - [x] Personal course reflection
 - [ ] Final submission
 

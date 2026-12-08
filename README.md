@@ -3,6 +3,7 @@
 SprintPilot is a project planning workspace that turns project specifications into editable task plans and tracks progress on a Kanban board. It is designed for students and small teams managing deadlines, dependencies, and competing priorities.
 
 **Release status:** Live on Railway. Production registration, authentication, project creation and deletion, task updates, Claude plan generation, plan acceptance and risk analysis have been verified.
+- [Watch the final project demo](https://www.youtube.com/watch?v=XhjeGD9e1Rg)
 - [Production domain](https://sprintpilot-production.up.railway.app) (production application)
 - [Build and test workflow](https://github.com/hugosongc-codingfun/SprintPilot/actions)
 - [API reference](docs/API.md) · [Deployment](docs/DEPLOYMENT.md) · [Verification](docs/VERIFICATION.md)
@@ -93,7 +94,7 @@ Generate a local secret with: node -e "console.log(require('node:crypto').random
 
 ### Screenshots and demo
 
-The Campus Event Platform example demonstrates a workspace with 26 saved tasks and a three-column board. Its risk analysis identifies a blocked prerequisite and an estimated workload of 152 hours against approximately 117 available hours, with suggestions from Claude. See the [demo guide](docs/DEMO.md) and [screenshot index](docs/screenshots/README.md). Ten production screenshots are included below and in the screenshot index. The demo recording link is pending.
+The Campus Event Platform example demonstrates a workspace with 26 saved tasks and a three-column board. Its risk analysis identifies a blocked prerequisite and an estimated workload of 152 hours against approximately 117 available hours, with suggestions from Claude. See the [demo guide](docs/DEMO.md) and [screenshot index](docs/screenshots/README.md). Ten production screenshots are included below and in the screenshot index. [Watch the recorded demonstration on YouTube](https://www.youtube.com/watch?v=XhjeGD9e1Rg).
 
 **Project dashboard**
 

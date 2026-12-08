@@ -16,4 +16,4 @@
 | Dec 8, 2026 | Live risk analysis | HTTP 201 creation; screenshot shows rules + Claude and two risks |
 | Dec 8, 2026 | Browser screenshots | Ten screens captured from deployed application, including a 13-task editable draft and PDF attachment |
 
-See [Verification](VERIFICATION.md) for remaining checks. The screenshot assets are committed under docs/screenshots. The demo recording link remains pending.
+See [Verification](VERIFICATION.md) for remaining checks. The screenshot assets are committed under docs/screenshots. The [demo recording](https://www.youtube.com/watch?v=XhjeGD9e1Rg) is linked in the README and demo guide. Signed-out playback remains to be confirmed.
