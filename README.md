@@ -116,4 +116,54 @@ Important design tradeoffs include validating ownership on every resource, rejec
 
 ## Course and development attribution
 
-This project was developed with substantial AI assistance. Detailed development attribution, prompt records and supporting course materials are maintained separately for instructor review. The personal learning reflection and demo recording remain to be completed.
+This project was developed with substantial AI assistance. Detailed development attribution, prompt records and supporting course materials are maintained separately for instructor review. 
+
+## Personal Reflection
+
+This project was developed with substantial AI assistance. My reflection focuses on what I learned through defining the project, making technical decisions, deploying the application, testing its features, and investigating problems along the way.
+
+### Why SprintPilot
+
+I initially considered two project ideas, including a trend tracker that relied on the YouTube API. I ultimately chose SprintPilot because I wanted to build something that would remain useful even if an external API stopped working.
+
+The idea also came from something familiar to me as a student. We often receive detailed project requirements and deadlines, but figuring out how to break the work into smaller tasks can be difficult. I wanted to make that process easier while still giving users control over their own plans.
+
+### Connecting React, Express, and PostgreSQL
+
+My original proposal placed the frontend on Vercel and the backend on Railway. The final version instead runs as a single Railway service, with Express serving both the React application and the API, while PostgreSQL is hosted on Neon.
+
+One thing I learned was how much deployment decisions can affect application architecture. Serving the frontend and backend from the same origin simplifies cookie-based authentication and avoids unnecessary cross-origin configuration. During local development, the Vite proxy provides a similar experience.
+
+This project also helped me better understand how frontend actions connect to backend routes, authentication middleware, input validation, and database operations.
+
+### Prisma and Passport
+
+Prisma helped me understand how relational database design works in a practical application. Instead of storing task dependencies as a simple array, SprintPilot uses a separate dependency table. This allows the database to enforce relationships between tasks and maintain data integrity.
+
+Accepting an AI-generated plan also uses a database transaction, so the tasks and their dependencies are either saved together or not saved at all.
+
+Another important distinction I learned was the difference between authentication and authorization. Passport verifies the user's identity through local authentication and JWTs, but the application still needs to check whether that user owns the project they are trying to access.
+
+### Working with AI APIs
+
+One of the more interesting challenges was the failure of the original OpenAI integration because of API quota limitations. Initially, the error message did not clearly distinguish between a billing problem and an invalid model response.
+
+With AI assistance, I improved the error handling and migrated the AI features to the Claude Messages API. Because the routes, database operations, and validation logic were separated from the provider integration, the migration did not require redesigning the entire application.
+
+This experience helped me understand that external APIs introduce their own failure modes, including authentication, billing, rate limits, and service availability.
+
+I also learned why structured AI output still needs application-level validation. A response can follow the correct JSON schema while containing invalid task dependencies. SprintPilot therefore validates the dependency graph before allowing a generated plan to be saved.
+
+### Testing and Limitations
+
+Testing helped me recognize the difference between working code and a working application. Passing unit tests does not necessarily mean that the application will build, deploy, connect to the database, or communicate successfully with an external API.
+
+The project eventually passed its automated build, unit tests, API integration tests, and mocked Claude tests. I also tested the deployed application through project creation, AI planning, task management, and risk analysis.
+
+There are still limitations. For example, the scheduling algorithm assumes eight available working hours per calendar day, including weekends. This can overestimate a user's actual availability. The application also uses UTC-based deadline calculations, which may not match a user's local expectations.
+
+### Future Improvements
+
+If I continue developing SprintPilot, my first priority would be supporting shared projects and team collaboration. I would also like to add real-time board updates, more realistic scheduling, and automatic rescheduling when task dependencies change.
+
+Overall, this project helped me develop a more complete understanding of how a full-stack application works beyond individual features. It also showed me the importance of validating AI-generated results, handling failures, testing real deployments, and making architectural decisions that keep different parts of an application independent.

@@ -15,6 +15,7 @@
 - [ ] Complete remaining browser interaction checks
 - [ ] Add dependency lockfile
 - [ ] Demo recording and accessible link
-- [ ] Personal course reflection and final submission
+- [x] Personal course reflection
+- [ ] Final submission
 
 See [Verification](VERIFICATION.md) for evidence and limitations.
